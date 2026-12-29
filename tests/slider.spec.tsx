@@ -69,10 +69,10 @@ async function mount(directory: ModelDirectoryLike): Promise<{ root: ReturnType<
   return mountIn(directory)
 }
 
-/** Match the detail pane's group role. */
+/** Match the host model menu. */
 async function mountIn(directory: ModelDirectoryLike): Promise<{ root: ReturnType<typeof createRoot>; container: HTMLElement; menu: HTMLElement }> {
   const menu = document.createElement('div')
-  menu.setAttribute('role', 'group')
+  menu.setAttribute('role', 'menu')
   document.body.appendChild(menu)
   const container = document.createElement('div')
   menu.appendChild(container)
@@ -101,7 +101,7 @@ describe('effectiveEffortIndex', () => {
     const one = fixture({ current: { provider: 'aliyun', model: 'qwen-max' }, groups: [{ id: 'aliyun', name: 'Aliyun', models: [{ id: 'qwen-max', name: 'Qwen Max', reasoning: { efforts: [{ id: 'off', name: 'Off' }] } }] }] })
     expect(sliderLevels(one.directory.store.getSnapshot())).toHaveLength(0)
     const { root, container } = await mount(one.directory)
-    expect(container.querySelector('.bre-slider-hint')).not.toBeNull()
+    expect(container.children).toHaveLength(0)
     expect(container.querySelector('input[type="range"]')).toBeNull()
     expect(container.querySelector('button')).toBeNull()
     root.unmount()
@@ -133,12 +133,12 @@ describe('ComposerSlider commit', () => {
     expect(knob).not.toBeNull()
     const range = container.querySelector<HTMLInputElement>('input[type="range"]')!
     expect(range.value).toBe('2')
-    // The stops are felt while dragging, never drawn: no locator dots.
+    // Dragging is continuous, with no locator dots.
     expect(container.querySelector('.bre-effort-markers')).toBeNull()
     expect(container.querySelectorAll('.bre-effort-marker')).toHaveLength(0)
-    // The snap behind that feel: the range runs on whole stops.
+    // Keep the native range and keyboard limited to supported stops.
     expect(range.step).toBe('1')
-    expect(container.querySelector('[role="menuitem"]')).toBeNull()
+    expect(range.closest('button')).toBeNull()
     expect(container.querySelector('output')?.textContent).toBe('Medium')
     root.unmount()
   })
@@ -243,11 +243,13 @@ describe('ComposerSlider commit', () => {
     root.unmount()
   })
 
-  it('keeps keyboard focus in the detail pane while saving an effort', async () => {
+  it('keeps keyboard focus on the range through a save without taking focus on mount', async () => {
     const { directory, selectSpy } = fixture()
     const { root, container } = await mountIn(directory)
     const range = container.querySelector<HTMLInputElement>('input[type="range"]')!
     await vi.waitFor(() => expect(range.value).toBe('2'))
+    expect(document.activeElement).not.toBe(range)
+    range.focus()
     pressKey(range, 'ArrowRight')
     await vi.waitFor(() => expect(range.value).toBe('3'))
     expect(document.activeElement).toBe(range)
@@ -271,18 +273,18 @@ describe('ComposerSlider commit', () => {
     root.unmount()
   })
 
-  it('follows the in-flight preview in the effort caption', async () => {
+  it('follows the in-flight effort on the range', async () => {
     const { directory, selectSpy } = fixture()
     const { root, container } = await mount(directory)
     const range = container.querySelector<HTMLInputElement>('input[type="range"]')!
     await vi.waitFor(() => expect(range.value).toBe('2'))
-    const rowEffort = container.querySelector('output')!
-    expect(rowEffort.textContent).toBe('Medium')
-    // ArrowRight commits 'high' optimistically: the row label follows the
+    const rowEffort = () => range.getAttribute('aria-valuetext')
+    expect(rowEffort()).toBe('Medium')
+    // ArrowRight commits 'high' optimistically: the accessible value follows the
     // preview as soon as React flushes the optimistic snap, not only after
     // the store settles.
     pressKey(range, 'ArrowRight')
-    await vi.waitFor(() => expect(rowEffort.textContent).toBe('High'))
+    await vi.waitFor(() => expect(rowEffort()).toBe('High'))
     await vi.waitFor(() => expect(selectSpy).toHaveBeenCalled())
     root.unmount()
   })

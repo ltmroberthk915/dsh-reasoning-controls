@@ -470,7 +470,7 @@ describe('client apply()', () => {
       apply(h.ctx as unknown as Ctx)
       expect(inject).toContain('remote:settings')
       expect(h.slotCalls.injected).toContain('conversation.input.model.options')
-      expect(h.slotCalls.injected).toContain('conversation.input.model.pane')
+      expect(h.slotCalls.injected).not.toContain('conversation.input.model.pane')
       expect(card.innerHTML).toBe(original)
     } finally { h.disposeAll() }
   })

@@ -193,19 +193,31 @@ export const STYLES = `
 }
 .bre-reference-title { font-weight: 600; }
 .bre-reference-values { display: inline-flex; gap: 14px; }
-/* Slider in the model selector's own pane. */
-.bre-slider-body { min-width: 0; }
-.bre-model-option, .bre-slider-caption {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 6px;
+/* Last row of the native model menu. Keep the range's 38px hit area in this row. */
+.bre-slider-body { min-width: 0; flex: 0 0 auto; box-sizing: border-box; padding: 4px 8px; }
+/* Put the temporary value on the roomier side of the thumb, inside the track. */
+.bre-effort-preview {
+  position: absolute;
+  top: 50%;
+  left: 12px;
+  transform: translateY(-50%);
+  pointer-events: none;
+  overflow: hidden;
+  max-width: calc(50% - 32px);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: white;
+  text-shadow: 0 1px 3px rgb(33 22 100 / 55%);
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 18px;
 }
-.bre-model-option svg { width: 12px; height: 12px; }
-.bre-slider-caption { font-size: 13px; margin-bottom: 10px; }
-.bre-slider-caption output { font-weight: 600; color: #6442cc; }
-body[data-ds-dark-theme] .bre-slider-caption output { color: #b296ff; }
-.bre-slider-advanced { padding: 14px; }
+.bre-effort-slider[data-preview-end] .bre-effort-preview {
+  left: auto;
+  right: 12px;
+  color: var(--dsw-alias-label-primary, #20232e);
+  text-shadow: none;
+}
 .bre-effort {
   display: flex;
   align-items: center;
@@ -216,14 +228,22 @@ body[data-ds-dark-theme] .bre-slider-caption output { color: #b296ff; }
   box-sizing: border-box;
 }
 .bre-effort-slider {
-  --bre-progress: 50%;
-  --bre-stop: clamp(15px, var(--bre-progress), calc(100% - 15px));
+  --bre-size: 30px;
+  --bre-duration: 84ms;
+  --bre-ease: cubic-bezier(.18, .85, .32, 1);
+  --bre-snap-ease: var(--bre-ease);
+  --bre-fraction: var(--bre-position);
+  --bre-stop: calc(var(--bre-size) / 2 + (100% - var(--bre-size)) * var(--bre-fraction));
   position: relative;
   width: 100%;
   height: 26px;
   flex: 1 1 auto;
   border-radius: 999px;
   isolation: isolate;
+}
+.bre-effort-slider[data-pointer] {
+  --bre-duration: var(--bre-release, 68ms);
+  --bre-snap-ease: cubic-bezier(.12, .92, .22, 1);
 }
 .bre-effort-track, .bre-effort-fx {
   position: absolute;
@@ -233,6 +253,13 @@ body[data-ds-dark-theme] .bre-slider-caption output { color: #b296ff; }
   pointer-events: none;
 }
 .bre-effort-track {
+  appearance: none;
+  width: 100%;
+  height: 100%;
+  border: 0;
+  margin: 0;
+  padding: 0;
+  outline: none;
   background: #e7e8f1;
   box-shadow: inset 0 0 0 1px rgb(57 57 98 / 5%);
 }
@@ -242,7 +269,7 @@ body[data-ds-dark-theme] .bre-effort-track { background: #48464f; }
     radial-gradient(ellipse 39% 148% at 58% 110%, #c5a2ff 0%, #a17dff 38%, transparent 78%),
     linear-gradient(109deg, #4077fa 0%, #5d56ed 29%, #7659f5 66%, #7363ff 100%);
   clip-path: inset(0 calc(100% - var(--bre-stop)) 0 0);
-  transition: clip-path 150ms cubic-bezier(.22,1,.36,1);
+  transition: clip-path var(--bre-duration) var(--bre-snap-ease);
 }
 .bre-effort-slider[data-top] .bre-effort-fx { filter: saturate(1.08); }
 .bre-effort-canvas {
@@ -259,19 +286,20 @@ body[data-ds-dark-theme] .bre-effort-track { background: #48464f; }
   left: var(--bre-stop);
   width: 38px;
   transform: translateX(-100%);
+  transition: left var(--bre-duration) var(--bre-snap-ease);
   background: linear-gradient(90deg, transparent, rgb(245 220 255 / 24%));
 }
 .bre-effort-knob {
   position: absolute;
   top: 50%;
   left: var(--bre-stop);
-  width: 30px;
-  height: 30px;
+  width: var(--bre-size);
+  height: var(--bre-size);
   border-radius: 50%;
   background: #fff;
   box-shadow: 0 1px 4px rgb(26 19 76 / 22%), 0 0 0 1px rgb(29 27 70 / 5%);
   transform: translate(-50%, -50%);
-  transition: left 150ms cubic-bezier(.22,1,.36,1), transform 120ms ease;
+  transition: left var(--bre-duration) var(--bre-snap-ease), transform 56ms var(--bre-ease);
   pointer-events: none;
 }
 .bre-effort-input {
@@ -286,13 +314,16 @@ body[data-ds-dark-theme] .bre-effort-track { background: #48464f; }
   touch-action: none;
 }
 .bre-effort-input:active { cursor: grabbing; }
-.bre-effort-input:focus-visible + .bre-effort-knob {
+.bre-effort-track:focus-visible ~ .bre-effort-knob,
+.bre-effort-slider:not([data-pointer]) .bre-effort-input:focus-visible + .bre-effort-knob {
   outline: 2px solid var(--dsw-static-blue-400, #906fff);
   outline-offset: 2px;
 }
-.bre-effort.is-dragging .bre-effort-fx { transition: none; }
+.bre-effort.is-dragging .bre-effort-slider { --bre-fraction: var(--bre-pointer, var(--bre-position)); }
+.bre-effort.is-dragging .bre-effort-fx,
+.bre-effort.is-dragging .bre-effort-flare { transition: none; }
 .bre-effort.is-dragging .bre-effort-knob {
-  transform: translate(-50%, -50%) scale(1.07);
+  transform: translate(-50%, -50%) scale(1.045);
   transition: none;
 }
 .bre-effort.is-error .bre-effort-slider {
@@ -300,14 +331,6 @@ body[data-ds-dark-theme] .bre-effort-track { background: #48464f; }
   outline-offset: 2px;
 }
 .bre-effort.is-busy { opacity: .72; }
-.bre-slider-hint {
-  /* upstream re-model-status */
-  display: block;
-  padding: 14px;
-  color: var(--dsw-alias-label-tertiary, #9296a0);
-  font-size: 12px;
-  text-align: center;
-}
 /* upstream re-model-error: the directory/store error line under the row */
 .bre-model-error {
   margin: 8px;
@@ -318,12 +341,15 @@ body[data-ds-dark-theme] .bre-effort-track { background: #48464f; }
   font-size: 11px;
 }
 @media (prefers-reduced-motion: reduce) {
-  .bre-effort-knob, .bre-effort-fx { transition: none; }
+  .bre-effort-knob, .bre-effort-fx, .bre-effort-flare { transition: none; }
+  .bre-effort.is-dragging .bre-effort-knob { transform: translate(-50%, -50%); }
 }
 @media (forced-colors: active) {
   .bre-effort-track { border: 1px solid CanvasText; }
   .bre-effort-fx { background: Highlight; forced-color-adjust: none; }
   .bre-effort-canvas, .bre-effort-flare { display: none; }
+  .bre-effort-preview { color: HighlightText; forced-color-adjust: none; }
+  .bre-effort-slider[data-preview-end] .bre-effort-preview { color: CanvasText; }
   .bre-effort-knob { background: ButtonFace; border: 1px solid ButtonText; }
 }
 /* Models footer */
