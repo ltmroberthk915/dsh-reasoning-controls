@@ -158,7 +158,8 @@ describe('ComposerSlider commit', () => {
     const { directory } = fixture()
     const { root } = await mount(directory)
     try {
-      expect(ctx.fillRect.mock.calls.some(([, , w, h]) => w === h && w === 4)).toBe(true)
+      expect(ctx.fillRect.mock.calls.some(([, , w, h]) => w === h && w === 2)).toBe(true)
+      expect(ctx.fillRect.mock.calls.every(rect => rect.every(Number.isInteger) && rect[2] <= 2)).toBe(true)
       expect(schedule).not.toHaveBeenCalled()
       const pixels = ctx.fillRect.mock.calls.slice(-12)
       media.dispatchEvent(new Event('change'))

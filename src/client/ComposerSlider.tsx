@@ -81,13 +81,16 @@ function drawMosaic(
   width: number,
   height: number,
   time: number,
+  ratio: number,
   state: MosaicState,
 ): void {
   context.clearRect(0, 0, width, height)
   if (state.progress <= 0) return
 
   // The CSS fill owns the rounded clipping edge, even without canvas support.
-  const tile = 4
+  // Paint integer device pixels, including at fractional Windows zoom levels.
+  // Keep the grain subtle so the gradient stays continuous at menu size.
+  const tile = Math.max(1, Math.round(2 * ratio))
   const seconds = time / 1000
   const edge = width * state.progress
   let seed = 0x9e3779b9
@@ -97,11 +100,11 @@ function drawMosaic(
   }
   context.save()
   for (let x = 0; x < Math.min(width, edge + tile); x += tile) {
-    const wave = Math.sin(x * 0.053 - seconds * 1.15)
+    const wave = Math.sin(x / ratio * 0.053 - seconds * 1.15)
     for (let y = 0; y < height; y += tile) {
       const texture = random() - 0.5
-      const light = Math.sin(y * 0.27 + x * 0.034 + seconds * 0.92)
-      const tone = texture * 0.32 + wave * 0.038 + light * 0.047
+      const light = Math.sin((y * 0.27 + x * 0.034) / ratio + seconds * 0.92)
+      const tone = texture * 0.132 + wave * 0.018 + light * 0.021
       context.fillStyle = tone > 0 ? '#ede8ff' : '#3121ad'
       context.globalAlpha = Math.abs(tone)
       context.fillRect(x, y, tile, tile)
@@ -111,15 +114,13 @@ function drawMosaic(
   // Place one pixel star in each column of the pattern. Keep bright cores
   // away from the track edges and leave gaps between highlights.
   seed = 70
-  for (let x = 8; x < edge; x += 11) {
-    const px = x + Math.floor(random() * 7)
-    const py = 3 + Math.floor(random() * Math.max(1, height - 8))
-    const size = 1 + Math.floor(random() * 3)
+  for (let x = 8; x < edge / ratio; x += 12) {
+    const px = Math.round((x + random() * 6) * ratio)
+    const py = Math.round(2 * ratio + random() * Math.max(1, height - 6 * ratio))
+    const size = Math.max(1, Math.round((random() > 0.43 ? 2 : 1) * ratio))
     const pulse = 0.5 + 0.5 * Math.sin(seconds * (1.2 + random() * 1.7) + random() * 6.28)
-    const glow = 0.22 + 0.71 * pulse
+    const glow = 0.38 + 0.60 * pulse
     context.fillStyle = '#faf5ff'
-    context.globalAlpha = glow * 0.16
-    context.fillRect(px - 1, py - 1, size + 2, size + 2)
     context.globalAlpha = Math.min(1, glow + (state.dragging ? 0.16 : 0))
     context.fillRect(px, py, size, size)
   }
@@ -201,22 +202,18 @@ export function ComposerSlider(props: ComposerSliderProps): ReactNode {
       ? window.matchMedia('(prefers-reduced-motion: reduce)')
       : undefined
     let paintedAt = -Infinity
-    let width = 1
-    let height = 1
+    let ratio = 1
     let frame = 0
 
     const resize = (): void => {
       const bounds = canvas.getBoundingClientRect()
-      const ratio = Math.min(window.devicePixelRatio || 1, 2)
-      width = Math.max(1, bounds.width)
-      height = Math.max(1, bounds.height)
-      canvas.width = Math.max(1, Math.round(width * ratio))
-      canvas.height = Math.max(1, Math.round(height * ratio))
-      context.setTransform(ratio, 0, 0, ratio, 0, 0)
+      ratio = Math.min(window.devicePixelRatio || 1, 3)
+      canvas.width = Math.max(1, Math.round(bounds.width * ratio))
+      canvas.height = Math.max(1, Math.round(bounds.height * ratio))
     }
 
     const draw = (time: number): void => {
-      drawMosaic(context, width, height, mq?.matches ? 0 : time, mosaicRef.current)
+      drawMosaic(context, canvas.width, canvas.height, mq?.matches ? 0 : time, ratio, mosaicRef.current)
       paintedAt = time
     }
     const loop = (time: number): void => {

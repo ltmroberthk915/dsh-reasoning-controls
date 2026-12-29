@@ -1,13 +1,13 @@
 # 高级推理控制
 
-[English](README.md) · 社区版 **v0.4.2** · `dsh-reasoning-controls` · DSH Desktop 0.4.0-rc.1
+[English](README.md) · 社区版 **v0.4.3** · `dsh-reasoning-controls` · DSH Desktop 0.4.0-rc.1
 
 在 DSH 的模型卡里配置模型能力，在对话的模型菜单里调整推理强度。OpenAI GPT‑6.2 Sol 和 Astra 还可按模型保存 Standard 或 Pro，单独切换当前会话的推理档位。
 
 ## 安装
 
 1. 如果正在使用 `dsh-openai-reasoning-controls`、Better Reasoning Effort 或独立的推理模式补丁，请先停用它们。请勿同时启用多个写入推理模式或接管同一模型卡的插件。
-2. 在 DSH 桌面端的插件管理中从 npm 添加 [`dsh-reasoning-controls`](https://www.npmjs.com/package/dsh-reasoning-controls)，或选择从 [GitHub 下载的安装包](https://github.com/ltmroberthk915/dsh-reasoning-controls/releases/download/v0.4.2/dsh-reasoning-controls-0.4.2.tgz)。启用后在“我的”里确认“高级推理控制”运行中。命令行用户可在目标配置中运行 `dsh plugin add dsh-reasoning-controls@0.4.2`。
+2. 在 DSH 桌面端的插件管理中从 npm 添加 [`dsh-reasoning-controls`](https://www.npmjs.com/package/dsh-reasoning-controls)，或选择从 [GitHub 下载的安装包](https://github.com/ltmroberthk915/dsh-reasoning-controls/releases/download/v0.4.3/dsh-reasoning-controls-0.4.3.tgz)。启用后在“我的”里确认“高级推理控制”运行中。命令行用户可在目标配置中运行 `dsh plugin add dsh-reasoning-controls@0.4.3`。
 3. 旧版保存在模型行的模式、档位、默认值继续有效。滑块开关和记忆优先使用新版设置，首次读取会回看旧版的本地偏好，不修改旧值。
 
 ## 使用

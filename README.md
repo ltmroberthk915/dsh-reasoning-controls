@@ -1,15 +1,15 @@
 # Advanced Reasoning Controls
 
-[简体中文](README.zh.md) · **v0.4.2** · `dsh-reasoning-controls` · Community build for DSH Desktop 0.4.0-rc.1
+[简体中文](README.zh.md) · **v0.4.3** · `dsh-reasoning-controls` · Community build for DSH Desktop 0.4.0-rc.1
 
 Edit reasoning levels and input modalities on the DSH Models card. Choose a reasoning mode for OpenAI GPT‑6.2 Sol or Astra and adjust the current effort from the conversation model menu.
 
 ## Installation
 
-In DSH Desktop, add [`dsh-reasoning-controls`](https://www.npmjs.com/package/dsh-reasoning-controls) from npm or select the [prebuilt package](https://github.com/ltmroberthk915/dsh-reasoning-controls/releases/download/v0.4.2/dsh-reasoning-controls-0.4.2.tgz) in the plugin manager. In a DSH CLI profile run
+In DSH Desktop, add [`dsh-reasoning-controls`](https://www.npmjs.com/package/dsh-reasoning-controls) from npm or select the [prebuilt package](https://github.com/ltmroberthk915/dsh-reasoning-controls/releases/download/v0.4.3/dsh-reasoning-controls-0.4.3.tgz) in the plugin manager. In a DSH CLI profile run
 
 ```sh
-dsh plugin add dsh-reasoning-controls@0.4.2
+dsh plugin add dsh-reasoning-controls@0.4.3
 ```
 
 ## Usage
@@ -21,9 +21,9 @@ dsh plugin add dsh-reasoning-controls@0.4.2
 
 Offline previews with sample data
 
-![Model card](https://raw.githubusercontent.com/ltmroberthk915/dsh-reasoning-controls/v0.4.2/docs/advanced-model-card.png)
+![Model card](https://raw.githubusercontent.com/ltmroberthk915/dsh-reasoning-controls/v0.4.3/docs/advanced-model-card.png)
 
-![Conversation slider](https://raw.githubusercontent.com/ltmroberthk915/dsh-reasoning-controls/v0.4.2/docs/advanced-slider.png)
+![Conversation slider](https://raw.githubusercontent.com/ltmroberthk915/dsh-reasoning-controls/v0.4.3/docs/advanced-slider.png)
 
 ## Compatibility
 

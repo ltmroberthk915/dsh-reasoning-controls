@@ -239,7 +239,7 @@ body[data-ds-dark-theme] .bre-slider-caption output { color: #b296ff; }
 body[data-ds-dark-theme] .bre-effort-track { background: #48464f; }
 .bre-effort-fx {
   background:
-    radial-gradient(ellipse 39% 148% at 58% 110%, #cca7ff 0%, #a380ff 38%, transparent 78%),
+    radial-gradient(ellipse 39% 148% at 58% 110%, #c5a2ff 0%, #a17dff 38%, transparent 78%),
     linear-gradient(109deg, #4077fa 0%, #5d56ed 29%, #7659f5 66%, #7363ff 100%);
   clip-path: inset(0 calc(100% - var(--bre-stop)) 0 0);
   transition: clip-path 150ms cubic-bezier(.22,1,.36,1);
@@ -269,7 +269,7 @@ body[data-ds-dark-theme] .bre-effort-track { background: #48464f; }
   height: 30px;
   border-radius: 50%;
   background: #fff;
-  box-shadow: 0 1px 5px rgb(26 19 76 / 25%), 0 0 0 1px rgb(29 27 70 / 5%);
+  box-shadow: 0 1px 4px rgb(26 19 76 / 22%), 0 0 0 1px rgb(29 27 70 / 5%);
   transform: translate(-50%, -50%);
   transition: left 150ms cubic-bezier(.22,1,.36,1), transform 120ms ease;
   pointer-events: none;
