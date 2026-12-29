@@ -1,15 +1,15 @@
 # Advanced Reasoning Controls
 
-[简体中文](README.zh.md) · **v0.4.1** · `dsh-reasoning-controls` · Community build for DSH Desktop 0.4.0-rc.1
+[简体中文](README.zh.md) · **v0.4.2** · `dsh-reasoning-controls` · Community build for DSH Desktop 0.4.0-rc.1
 
 Edit reasoning levels and input modalities on the DSH Models card. Choose a reasoning mode for OpenAI GPT‑6.2 Sol or Astra and adjust the current effort from the conversation model menu.
 
 ## Installation
 
-In DSH Desktop, add [`dsh-reasoning-controls`](https://www.npmjs.com/package/dsh-reasoning-controls) from npm or select the [prebuilt package](https://github.com/ltmroberthk915/dsh-reasoning-controls/releases/download/v0.4.1/dsh-reasoning-controls-0.4.1.tgz) in the plugin manager. In a DSH CLI profile run
+In DSH Desktop, add [`dsh-reasoning-controls`](https://www.npmjs.com/package/dsh-reasoning-controls) from npm or select the [prebuilt package](https://github.com/ltmroberthk915/dsh-reasoning-controls/releases/download/v0.4.2/dsh-reasoning-controls-0.4.2.tgz) in the plugin manager. In a DSH CLI profile run
 
 ```sh
-dsh plugin add dsh-reasoning-controls@0.4.1
+dsh plugin add dsh-reasoning-controls@0.4.2
 ```
 
 ## Usage
@@ -17,13 +17,13 @@ dsh plugin add dsh-reasoning-controls@0.4.1
 1. Disable the former `dsh-openai-reasoning-controls`, Better Reasoning Effort and competing reasoning-mode extensions. Enable Advanced Reasoning Controls and check its status in My Plugins.
 2. Under Settings → Models, edit a provider and expand an existing model. Auto-adapt can query the configured model directory. Review the proposed values in DSH’s native controls, edit them and save the provider card. Cancel discards the draft.
 3. For official OpenAI streaming Responses routes declaring `gpt-6.2-sol` or `gpt-6.2-astra`, choose Inherit, Standard or Pro per model. Pro may increase latency and cost. Inherit leaves the mode unspecified. Select Inherit and save to remove a previous choice.
-4. Open the reasoning slider in the conversation model menu. Drag or use arrow keys to change the effort. Disable the slider in Models settings. The previous package's slider preference and effort memory remain available as read-only fallbacks.
+4. Open the reasoning slider in the conversation model menu. Drag or use arrow keys to change the effort. The blue-violet mosaic stays still when reduced motion is enabled. Disable the slider in Models settings. The previous package's slider preference and effort memory remain available as read-only fallbacks.
 
 Offline previews with sample data
 
-![Model card](https://raw.githubusercontent.com/ltmroberthk915/dsh-reasoning-controls/v0.4.1/docs/advanced-model-card.png)
+![Model card](https://raw.githubusercontent.com/ltmroberthk915/dsh-reasoning-controls/v0.4.2/docs/advanced-model-card.png)
 
-![Conversation slider](https://raw.githubusercontent.com/ltmroberthk915/dsh-reasoning-controls/v0.4.1/docs/advanced-slider.png)
+![Conversation slider](https://raw.githubusercontent.com/ltmroberthk915/dsh-reasoning-controls/v0.4.2/docs/advanced-slider.png)
 
 ## Compatibility
 

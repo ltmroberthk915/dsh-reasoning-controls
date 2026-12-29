@@ -123,7 +123,7 @@ describe('effectiveEffortIndex', () => {
 })
 
 describe('ComposerSlider commit', () => {
-  it('renders the upstream visual skeleton (track, fx canvas, flare, white knob) and rests on medium', async () => {
+  it('renders the mosaic layers with a white knob and rests on medium', async () => {
     const { directory } = fixture()
     const { root, container } = await mount(directory)
     expect(container.querySelector('.bre-effort-track')).not.toBeNull()
@@ -141,6 +141,42 @@ describe('ComposerSlider commit', () => {
     expect(container.querySelector('[role="menuitem"]')).toBeNull()
     expect(container.querySelector('output')?.textContent).toBe('Medium')
     root.unmount()
+  })
+
+  it('keeps the mosaic static when motion is reduced and stops painting on unmount', async () => {
+    const ctx = {
+      clearRect: vi.fn(), fillRect: vi.fn(), setTransform: vi.fn(), save: vi.fn(), restore: vi.fn(),
+    }
+    const media = Object.assign(new EventTarget(), { matches: true })
+    const schedule = vi.fn(() => 55)
+    const stop = vi.fn()
+    vi.stubGlobal('matchMedia', () => media)
+    vi.stubGlobal('requestAnimationFrame', schedule)
+    vi.stubGlobal('cancelAnimationFrame', stop)
+    vi.spyOn(HTMLCanvasElement.prototype, 'getContext').mockReturnValue(ctx as unknown as CanvasRenderingContext2D)
+    vi.spyOn(HTMLCanvasElement.prototype, 'getBoundingClientRect').mockReturnValue(new DOMRect(0, 0, 200, 26))
+    const { directory } = fixture()
+    const { root } = await mount(directory)
+    try {
+      expect(ctx.fillRect.mock.calls.some(([, , w, h]) => w === h && w === 4)).toBe(true)
+      expect(schedule).not.toHaveBeenCalled()
+      const pixels = ctx.fillRect.mock.calls.slice(-12)
+      media.dispatchEvent(new Event('change'))
+      expect(ctx.fillRect.mock.calls.slice(-12)).toEqual(pixels)
+      media.matches = false
+      media.dispatchEvent(new Event('change'))
+      expect(schedule).toHaveBeenCalledOnce()
+      media.matches = true
+      media.dispatchEvent(new Event('change'))
+      expect(stop).toHaveBeenCalledWith(55)
+    } finally {
+      root.unmount()
+      vi.unstubAllGlobals()
+      vi.restoreAllMocks()
+    }
+    ctx.clearRect.mockClear()
+    media.dispatchEvent(new Event('change'))
+    expect(ctx.clearRect).not.toHaveBeenCalled()
   })
 
   it('commits a selection through directory.select via the keyboard contract', async () => {

@@ -1,20 +1,20 @@
 # 高级推理控制
 
-[English](README.md) · 社区版 **v0.4.1** · `dsh-reasoning-controls` · DSH Desktop 0.4.0-rc.1
+[English](README.md) · 社区版 **v0.4.2** · `dsh-reasoning-controls` · DSH Desktop 0.4.0-rc.1
 
 在 DSH 的模型卡里配置模型能力，在对话的模型菜单里调整推理强度。OpenAI GPT‑6.2 Sol 和 Astra 还可按模型保存 Standard 或 Pro，单独切换当前会话的推理档位。
 
 ## 安装
 
 1. 如果正在使用 `dsh-openai-reasoning-controls`、Better Reasoning Effort 或独立的推理模式补丁，请先停用它们。请勿同时启用多个写入推理模式或接管同一模型卡的插件。
-2. 在 DSH 桌面端的插件管理中从 npm 添加 [`dsh-reasoning-controls`](https://www.npmjs.com/package/dsh-reasoning-controls)，或选择从 [GitHub 下载的安装包](https://github.com/ltmroberthk915/dsh-reasoning-controls/releases/download/v0.4.1/dsh-reasoning-controls-0.4.1.tgz)。启用后在“我的”里确认“高级推理控制”运行中。命令行用户可在目标配置中运行 `dsh plugin add dsh-reasoning-controls@0.4.1`。
+2. 在 DSH 桌面端的插件管理中从 npm 添加 [`dsh-reasoning-controls`](https://www.npmjs.com/package/dsh-reasoning-controls)，或选择从 [GitHub 下载的安装包](https://github.com/ltmroberthk915/dsh-reasoning-controls/releases/download/v0.4.2/dsh-reasoning-controls-0.4.2.tgz)。启用后在“我的”里确认“高级推理控制”运行中。命令行用户可在目标配置中运行 `dsh plugin add dsh-reasoning-controls@0.4.2`。
 3. 旧版保存在模型行的模式、档位、默认值继续有效。滑块开关和记忆优先使用新版设置，首次读取会回看旧版的本地偏好，不修改旧值。
 
 ## 使用
 
 - **模型能力**　在“设置 → 模型”编辑提供商，展开模型选项。可手动编辑推理等级和输入类型。“自动适配”使用[模型知识库](docs/supported-models.md)和协议识别结果，可能向已配置的提供商查询模型目录。建议值直接填入支持的官方控件，可再修改。点模型卡的“保存”生效，点“取消”丢弃草稿。校验未通过时不会提交待写入的模式。
 - **推理模式**　在已声明的 `gpt-6.2-sol` 或 `gpt-6.2-astra` 模型卡中选择继承默认、Standard 或 Pro。只有 OpenAI 官方端点的流式 Responses 请求应用这个选择。继承不添加模式字段，Pro 可能增加耗时和费用。不会自动添加模型。
-- **会话档位**　在输入框的模型菜单打开“思考强度滑块”，拖动或使用方向键。支持的档位取自模型目录，和原生菜单同步。没有可选档位时入口隐藏。可在模型设置底部关闭滑块。
+- **会话档位**　在输入框的模型菜单打开“思考强度滑块”，拖动或使用方向键。蓝紫色马赛克轨道随档位填充，开启系统“减少动态效果”后亮点保持静止。支持的档位取自模型目录，和原生菜单同步。没有可选档位时入口隐藏。可在模型设置底部关闭滑块。
 - **恢复**　选择“继承默认”并保存可清除模式设置。停用插件会撤下插件控件和请求修正，已保存的 DSH 原生档位会保留。
 
 以下预览使用示例数据离线渲染。
