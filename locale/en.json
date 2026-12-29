@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "Advanced Reasoning Controls",
+    "description": "Edit model capabilities and OpenAI reasoning mode in the Models card. Adjust reasoning effort with a slider in the conversation menu."
+  }
+}

@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 96" width="96" height="96" role="img" aria-label="高级推理控制">
+  <defs>
+    <linearGradient id="base" x1="0" y1="0" x2="1" y2="1">
+      <stop stop-color="#18445B"/><stop offset="1" stop-color="#0E1534"/>
+    </linearGradient>
+    <linearGradient id="pulse" x1="0" y1="0" x2="1" y2=".65">
+      <stop stop-color="#71F8DB"/><stop offset="1" stop-color="#68BEFF"/>
+    </linearGradient>
+  </defs>
+  <rect width="96" height="96" rx="23" fill="url(#base)"/>
+  <g stroke-width="6" stroke-linecap="round" fill="none">
+    <path stroke="#416383" d="M20 27H76M20 48H76M20 69H76"/>
+    <path stroke="url(#pulse)" d="M20 27H52M20 48H34M20 69H66"/>
+  </g>
+  <g fill="#112440" stroke-width="5">
+    <circle cx="52" cy="27" r="8" stroke="#83F5E0"/>
+    <circle cx="34" cy="48" r="8" stroke="#75D9FA"/>
+    <circle cx="66" cy="69" r="8" stroke="#FFE2A4"/>
+  </g>
+</svg>

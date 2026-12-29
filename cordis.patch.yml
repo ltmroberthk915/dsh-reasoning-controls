@@ -1,0 +1,12 @@
+# Applied by the profile composer (dsh.bundle.patch) when this package is
+# added to a profile. Mounts the host half (settings auto-adaptation plus a
+# keepalive row) so the browser scanner discovers `dsh.client` and serves
+# `lib/client.js` as `/plugins/dsh-reasoning-controls/client.js`.
+- insert:
+    - id: dsh-reasoning-controls
+      name: dsh-reasoning-controls
+      config:
+        autofill: false
+        modalityAutofill: false
+        defaultGuard: false
+        uaOverride: false
